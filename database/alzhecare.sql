@@ -177,6 +177,8 @@ CREATE TABLE `usuario` (
   `correo_electronico` varchar(150) NOT NULL,
   `contrasena_hash` varchar(255) NOT NULL,
   `rol` enum('paciente','cuidador') NOT NULL,
+  `intentos_verificacion_fallidos` int(11) NOT NULL DEFAULT 0,
+  `bloqueado_hasta` datetime DEFAULT NULL,
   PRIMARY KEY (`id_usuario`),
   UNIQUE KEY `correo_electronico` (`correo_electronico`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
@@ -190,8 +192,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
 INSERT INTO `usuario` VALUES
-(1,'Ana','García López','ana@example.com','$2a$10$qSktv.XihhxsIJkzlNdI.ezs7aL/KUDcUqIRzp8AOVLnP2jbAkhCe','cuidador'),
-(2,'Miguel','Raaz Araujo','miguelangelraazaraujo@alumno.ieselrincon.es','$2a$10$uQCR4C7TVIJH.klj4owXnuDDAY9NgPtmqGhmLzL/mpxkg4imVF.Q6','cuidador');
+(1,'Maria','García López','maria@example.com','$2a$12$O0Zb3byBl/RgfhKZpZrdiO9pcKRW1EwM4K2mzjZsY9.Aq8Ubm7MS6','cuidador',0,NULL),
+(2,'Miguel','Raaz Araujo','miguelangelraazaraujo@alumno.ieselrincon.es','$2a$10$uQCR4C7TVIJH.klj4owXnuDDAY9NgPtmqGhmLzL/mpxkg4imVF.Q6','cuidador',3,'2026-11-28 18:24:56');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -206,4 +208,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-11-18 19:13:40
+-- Dump completed on 2026-11-28 22:11:02

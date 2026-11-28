@@ -1,5 +1,7 @@
 package com.alzhecare.backend.model;
 
+import java.time.LocalDateTime;
+
 import com.alzhecare.backend.config.UserRoleConverter;
 
 import jakarta.persistence.Column;
@@ -34,6 +36,12 @@ public class User {
     @Convert(converter = UserRoleConverter.class)
     @Column(name = "rol", nullable = false)
     private UserRole rol;
+
+    @Column(name = "intentos_verificacion_fallidos", nullable = false)
+    private int intentosVerificacionFallidos = 0;
+
+    @Column(name = "bloqueado_hasta")
+    private LocalDateTime bloqueadoHasta;
 
     public User() {
     }
@@ -84,5 +92,21 @@ public class User {
 
     public void setRol(UserRole rol) {
         this.rol = rol;
+    }
+
+    public int getIntentosVerificacionFallidos() {
+        return intentosVerificacionFallidos;
+    }
+
+    public void setIntentosVerificacionFallidos(int intentosVerificacionFallidos) {
+        this.intentosVerificacionFallidos = intentosVerificacionFallidos;
+    }
+
+    public LocalDateTime getBloqueadoHasta() {
+        return bloqueadoHasta;
+    }
+
+    public void setBloqueadoHasta(LocalDateTime bloqueadoHasta) {
+        this.bloqueadoHasta = bloqueadoHasta;
     }
 }
