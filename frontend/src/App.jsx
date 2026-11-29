@@ -24,6 +24,7 @@ const PrivateHome = lazy(() => import("./pages/private-home/PrivateHome"));
 const Profile = lazy(() => import("./pages/profile/Profile"));
 const PasswdChange = lazy(() => import("./pages/passwd-change/PasswdChange"));
 const More = lazy(() => import("./pages/more/More"));
+const AccountManagement = lazy(() => import("./pages/account-management/AccountManagement"));
 
 function WelcomeRoute() {
     const navigate = useNavigate();
@@ -133,6 +134,11 @@ export default function App() {
                             />
 
                             <Route path="/mas" element={<More />} />
+
+                            <Route
+                                path="/gestion-datos-personales"
+                                element={<AccountManagement />}
+                            />
 
                             <Route
                                 path="/ayuda"

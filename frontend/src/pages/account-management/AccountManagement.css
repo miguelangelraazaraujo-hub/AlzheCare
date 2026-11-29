@@ -1,0 +1,155 @@
+.account-management-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    color: var(--text);
+}
+
+.account-management-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.account-management-back:hover {
+    color: var(--primary);
+}
+
+.account-management-back:focus-visible,
+.account-management-option:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+
+.account-management-heading {
+    margin-bottom: 32px;
+}
+
+.account-management-eyebrow {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.account-management-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.account-management-section-heading {
+    margin-bottom: 16px;
+}
+
+.account-management-section-heading h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.account-management-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.account-management-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-management-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.account-management-option:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.account-management-option-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--logo);
+    color: var(--turquoise);
+}
+
+.account-management-option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-management-option-content h3 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.account-management-option-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.account-management-option-arrow {
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.account-management-option-danger .account-management-option-icon {
+    background: rgba(195, 75, 75, 0.09);
+    color: #c34b4b;
+}
+
+.account-management-option-danger:hover {
+    border-color: #c34b4b;
+}
+
+@media (max-width: 600px) {
+    .account-management-page {
+        padding: 24px 16px;
+    }
+
+    .account-management-heading {
+        margin-bottom: 26px;
+    }
+
+    .account-management-sections {
+        gap: 26px;
+    }
+
+    .account-management-option {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-management-option,
+    .account-management-back {
+        transition: none;
+    }
+}
