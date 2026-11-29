@@ -76,19 +76,15 @@ public class UserService {
 
         LocalDateTime ahora = LocalDateTime.now();
 
-        System.out.println("=== VERIFICACIÓN DE CONTRASEÑA ===");
-        System.out.println("Usuario: " + user.getCorreoElectronico());
-        System.out.println("Intentos fallidos: " + user.getIntentosVerificacionFallidos());
-        System.out.println("Bloqueado hasta: " + user.getBloqueadoHasta());
-        System.out.println("Fecha actual: " + ahora);
-
         if (user.getBloqueadoHasta() != null) {
 
             if (ahora.isBefore(user.getBloqueadoHasta())) {
                 return new PasswordVerificationResponse(
                         false,
                         "Has superado el número máximo de intentos. "
-                                + "Inténtalo de nuevo dentro de unos minutos.");
+                                + "La verificación está bloqueada temporalmente.",
+                        0,
+                        true);
             }
 
             user.setIntentosVerificacionFallidos(0);
@@ -112,19 +108,20 @@ public class UserService {
                 return new PasswordVerificationResponse(
                         false,
                         "Has superado el número máximo de intentos. "
-                                + "La verificación estará bloqueada durante 5 minutos.");
+                                + "La verificación estará bloqueada durante 5 minutos.",
+                        0,
+                        true);
             }
 
             userRepository.save(user);
 
             int restantes = 3 - nuevosIntentos;
 
-            System.out.println("RESULTADO: USUARIO BLOQUEADO");
-
             return new PasswordVerificationResponse(
                     false,
-                    "La contraseña actual es incorrecta. Te quedan "
-                            + restantes + (restantes == 1 ? " intento." : " intentos."));
+                    "La contraseña actual es incorrecta.",
+                    restantes,
+                    false);
         }
 
         user.setIntentosVerificacionFallidos(0);
@@ -134,7 +131,9 @@ public class UserService {
 
         return new PasswordVerificationResponse(
                 true,
-                "Contraseña verificada correctamente.");
+                "Contraseña verificada correctamente.",
+                3,
+                false);
     }
 
     @Transactional
