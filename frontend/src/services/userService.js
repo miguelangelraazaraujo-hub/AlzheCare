@@ -30,6 +30,13 @@ const userService = {
             }),
         });
     },
+
+    deleteAccount(contrasenaActual) {
+        return request("/api/users/me", {
+            method: "DELETE",
+            body: JSON.stringify({ contrasenaActual }),
+        });
+    },
 };
 
 export default userService;

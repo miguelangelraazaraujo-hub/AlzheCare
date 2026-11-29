@@ -167,9 +167,22 @@
     transition: border-color 0.2s, transform 0.2s;
 }
 
+.profile-related-danger-icon {
+    background: rgba(195, 75, 75, 0.09);
+    color: #c34b4b;
+}
+
+.profile-related-danger h3 {
+    color: #c34b4b;
+}
+
 .profile-related-link:hover {
     border-color: var(--primary);
     transform: translateY(-1px);
+}
+
+.profile-related-danger:hover {
+    border-color: #c34b4b;
 }
 
 .profile-related-icon {
@@ -204,7 +217,6 @@
 
 .profile-related-arrow {
     color: var(--muted);
-    font-size: 20px;
 }
 
 .profile-related-link:focus-visible,

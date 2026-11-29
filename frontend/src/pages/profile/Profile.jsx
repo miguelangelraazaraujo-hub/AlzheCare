@@ -5,6 +5,11 @@ import { useNotification } from "../../contexts/NotificationContext";
 import { useAuth } from "../../contexts/AuthContext";
 import "./Profile.css";
 
+import {
+    Trash2,
+    ChevronRight,
+} from "lucide-react";
+
 const initialProfile = {
     nombre: "",
     apellidos: "",
@@ -253,9 +258,29 @@ export default function Profile() {
                         </small>
                     </span>
 
-                    <span className="profile-related-arrow" aria-hidden="true">
-                        →
+                    <ChevronRight
+                        size={20}
+                        className="profile-related-arrow"
+                    />
+                </Link>
+
+                <Link
+                    to="/eliminar-cuenta"
+                    className="profile-related-link profile-related-danger"
+                >
+                    <div className="profile-related-icon profile-related-danger-icon">
+                        <Trash2 size={20} />
+                    </div>
+
+                    <span className="profile-related-content">
+                        <strong>Eliminar cuenta</strong>
+                        <small>Elimina definitivamente tu cuenta de AlzheCare.</small>
                     </span>
+
+                    <ChevronRight
+                        size={20}
+                        className="profile-related-arrow"
+                    />
                 </Link>
             </section>
         </main>

@@ -25,6 +25,7 @@ const Profile = lazy(() => import("./pages/profile/Profile"));
 const PasswdChange = lazy(() => import("./pages/passwd-change/PasswdChange"));
 const More = lazy(() => import("./pages/more/More"));
 const AccountManagement = lazy(() => import("./pages/account-management/AccountManagement"));
+const DeleteAccount = lazy(() => import("./pages/delete-account/DeleteAccount"));
 
 function WelcomeRoute() {
     const navigate = useNavigate();
@@ -138,6 +139,11 @@ export default function App() {
                             <Route
                                 path="/gestion-datos-personales"
                                 element={<AccountManagement />}
+                            />
+
+                            <Route 
+                                path="/eliminar-cuenta" 
+                                element={<DeleteAccount />} 
                             />
 
                             <Route
