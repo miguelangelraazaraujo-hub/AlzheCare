@@ -27,9 +27,7 @@ function PasswdChange() {
     const [loadingVerification, setLoadingVerification] = useState(false);
     const [loadingChange, setLoadingChange] = useState(false);
 
-    const MAX_INTENTOS = 3;
-
-    const [intentosFallidos, setIntentosFallidos] = useState(0);
+    const [intentosRestantes, setIntentosRestantes] = useState(3);
     const [bloqueandoVerificacion, setBloqueandoVerificacion] = useState(false);
 
     const { logout } = useAuth();
@@ -49,32 +47,28 @@ function PasswdChange() {
                 contrasenaActual
             );
 
-            if (!response.verified) {
-                const nuevosIntentos = intentosFallidos + 1;
+            setIntentosRestantes(response.intentosRestantes);
+            setContrasenaActual("");
 
-                setIntentosFallidos(nuevosIntentos);
-                setContrasenaActual("");
-
-                if (nuevosIntentos >= MAX_INTENTOS) {
-                    setBloqueandoVerificacion(true);
-
-                    notify(
-                        "Por motivos de seguridad, se ha cerrado tu sesión tras superar el número máximo de intentos de verificación.",
-                        "warning"
-                    );
-
-                    setTimeout(() => {
-                        logout();
-                        navigate("/publico", { replace: true });
-                    }, 1500);
-
-                    return;
-                }
-
-                const restantes = MAX_INTENTOS - nuevosIntentos;
+            if (response.bloqueado) {
+                setBloqueandoVerificacion(true);
 
                 notify(
-                    `La contraseña actual es incorrecta. Te quedan ${restantes} ${restantes === 1 ? "intento" : "intentos"}.`,
+                    "Por motivos de seguridad, se ha cerrado tu sesión tras superar el número máximo de intentos de verificación.",
+                    "warning"
+                );
+
+                setTimeout(() => {
+                    logout();
+                    navigate("/publico", { replace: true });
+                }, 1500);
+
+                return;
+            }
+
+            if (!response.verified) {
+                notify(
+                    `${response.message} Te quedan ${response.intentosRestantes} ${response.intentosRestantes === 1 ? "intento" : "intentos"}.`,
                     "error"
                 );
 
@@ -85,7 +79,7 @@ function PasswdChange() {
             setModalOpen(false);
 
             notify(
-                "Contraseña verificada correctamente.",
+                response.message || "Contraseña verificada correctamente.",
                 "success"
             );
 
@@ -273,9 +267,9 @@ function PasswdChange() {
                             para continuar.
                         </p>
 
-                        {intentosFallidos > 0 && (
+                        {intentosRestantes < 3 && !bloqueandoVerificacion && (
                             <p className="change-password-attempts" role="status">
-                                Te quedan {MAX_INTENTOS - intentosFallidos} de {MAX_INTENTOS} intentos.
+                                Te quedan {intentosRestantes} de 3 intentos.
                             </p>
                         )}
 
