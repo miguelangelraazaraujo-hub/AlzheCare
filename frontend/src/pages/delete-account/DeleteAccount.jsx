@@ -36,12 +36,46 @@ export default function DeleteAccount() {
         setLoading(true);
 
         try {
-            await userService.deleteAccount(contrasenaActual);
+            const verification = await userService.verifyPassword(
+                contrasenaActual
+            );
+
+            if (verification.bloqueado) {
+                setMostrarConfirmacion(false);
+
+                logout();
+                navigate("/publico", { replace: true });
+
+                notify(
+                    "Has superado el número máximo de intentos. "
+                    + "Tu sesión se ha cerrado y la verificación "
+                    + "estará bloqueada durante 5 minutos.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (!verification.verified) {
+                notify(
+                    `${verification.message} Te quedan ${verification.intentosRestantes} intentos.`,
+                    "error"
+                );
+
+                return;
+            }
+
+            await userService.deleteAccount();
 
             setMostrarConfirmacion(false);
 
             logout();
             navigate("/publico", { replace: true });
+
+            notify(
+                "Tu cuenta de AlzheCare ha sido eliminada definitivamente.",
+                "success"
+            );
         } catch (error) {
             notify(
                 error.message || "No se pudo eliminar la cuenta.",

@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.alzhecare.backend.dto.request.AccountDeletionRequest;
 import com.alzhecare.backend.dto.request.PasswordChangeRequest;
 import com.alzhecare.backend.dto.request.PasswordVerificationRequest;
 import com.alzhecare.backend.dto.request.ProfileUpdateRequest;
@@ -47,10 +46,9 @@ public class UserController {
 
     @DeleteMapping("/me")
     public ResponseEntity<Void> deleteAccount(
-            @AuthenticationPrincipal User user,
-            @Valid @RequestBody AccountDeletionRequest request) {
+            @AuthenticationPrincipal User user) {
 
-        userService.deleteAccount(user, request);
+        userService.deleteAccount(user);
 
         return ResponseEntity.noContent().build();
     }
