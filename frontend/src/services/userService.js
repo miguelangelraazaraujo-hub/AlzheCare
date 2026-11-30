@@ -31,10 +31,9 @@ const userService = {
         });
     },
 
-    deleteAccount(contrasenaActual) {
+    deleteAccount() {
         return request("/api/users/me", {
             method: "DELETE",
-            body: JSON.stringify({ contrasenaActual }),
         });
     },
 };
