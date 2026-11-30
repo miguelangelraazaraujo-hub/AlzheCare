@@ -7,6 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.alzhecare.backend.dto.request.AccountDeletionRequest;
 import com.alzhecare.backend.dto.request.PasswordChangeRequest;
 import com.alzhecare.backend.dto.request.PasswordVerificationRequest;
 import com.alzhecare.backend.dto.request.ProfileUpdateRequest;
@@ -156,5 +157,21 @@ public class UserService {
 
     private String normalizeEmail(String correo) {
         return correo.trim().toLowerCase(Locale.ROOT);
+    }
+
+    @Transactional
+    public void deleteAccount(User user, AccountDeletionRequest request) {
+
+        User usuarioActual = userRepository.findById(user.getIdUsuario())
+                .orElseThrow(() -> new RuntimeException("El usuario no existe."));
+
+        if (!passwordEncoder.matches(
+                request.contrasenaActual(),
+                usuarioActual.getContrasenaHash())) {
+
+            throw new InvalidCredentialsException();
+        }
+
+        userRepository.delete(usuarioActual);
     }
 }

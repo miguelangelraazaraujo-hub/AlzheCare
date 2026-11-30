@@ -195,7 +195,7 @@
 
 @media (max-width: 600px) {
     .more-page {
-        padding-top: 30px;
+        padding: 30px 16px;
     }
 
     .more-heading h1 {

@@ -14,9 +14,9 @@ import "./More.css";
 
 const options = [
     {
-        title: "Mi perfil",
-        description: "Consulta tu información personal.",
-        path: "/perfil",
+        title: "Gestión de datos personales",
+        description: "Administra tu información personal y la seguridad de tu cuenta.",
+        path: "/gestion-datos-personales",
         icon: UserRound,
     },
     {
