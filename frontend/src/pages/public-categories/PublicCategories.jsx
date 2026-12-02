@@ -156,7 +156,13 @@ export default function PublicCategories() {
         setSearchParams(nextParams);
     }
 
-    const hasFilters = Boolean(search || categoryIds.length > 0);
+    const hasFilters = categoryIds.length > 0;
+
+    const selectedCategoryNames = categories
+        .filter((category) =>
+            categoryIds.includes(String(category.idCategoria))
+        )
+        .map((category) => category.nombre);
 
     return (
         <div className="public-categories">
@@ -265,9 +271,11 @@ export default function PublicCategories() {
                             </span>
 
                             <h2>
-                                {hasFilters
-                                    ? "Artículos encontrados"
-                                    : "Todos los artículos"}
+                                {search
+                                    ? `Resultados para «${search}»`
+                                    : hasFilters
+                                        ? `Categorías: ${selectedCategoryNames.join(", ")}`
+                                        : "Todos los artículos"}
                             </h2>
                         </div>
 
@@ -292,7 +300,7 @@ export default function PublicCategories() {
                         title=""
                         eyebrow=""
                         emptyMessage={
-                            hasFilters
+                            search || hasFilters
                                 ? "No se han encontrado artículos con los criterios seleccionados."
                                 : "Todavía no hay artículos publicados."
                         }
