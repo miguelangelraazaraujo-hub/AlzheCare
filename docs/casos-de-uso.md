@@ -65,7 +65,7 @@ flowchart TB
 <table align="center">
   <tr>
     <td align="center">
-      <img src="../screenshots/casos-de-uso.png" width="300">
+      <img src="./diagramas/casos-de-uso.png" width="500">
       <br><b>Casos de uso de AlzheCare</b>
     </td>
   </tr>

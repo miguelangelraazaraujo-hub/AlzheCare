@@ -1,8 +1,8 @@
- # AlzheCare – Tercera entrega: Búsqueda, Filtrado y Mejora de la Interfaz
+ # AlzheCare – Entrega final: Mejora de la Interfaz
 
 Aplicación orientada a proporcionar información y asistencia a personas con Alzheimer, sus familiares y cuidadores.
 
-Esta tercera entrega amplía AlzheCare mediante la consulta funcional de artículos, la búsqueda textual y el filtrado por categorías. También incorpora mejoras en la experiencia de usuario, la navegación, la accesibilidad y la adaptación de la interfaz a diferentes tamaños de pantalla. Asimismo, se amplían las funcionalidades de gestión de usuarios, incluyendo la modificación de datos personales, el cambio de contraseña, la eliminación definitiva de cuentas y la gestión de sesiones autenticadas.
+Esta entrega amplía las funcionalidades de gestión de usuarios, incluyendo la modificación de datos personales, el cambio de contraseña, la eliminación definitiva de cuentas y la gestión de sesiones autenticadas.
 
 ---
 
@@ -32,7 +32,7 @@ La aplicación se divide en dos áreas principales:
 - **Área pública:** permite consultar información relacionada con el Alzheimer, sus cuidados, tratamientos, asistencia y noticias, sin necesidad de registrarse.
 - **Área personal:** ofrece funcionalidades privadas para usuarios registrados, diferenciando entre pacientes y cuidadores mediante un sistema de roles.
 
-### Tercera entrega: Búsqueda, Filtrado y Mejora de la Interfaz
+### Entrega final: Mejora de la Interfaz
 
 En esta fase se amplía el desarrollo de las entregas anteriores, centrándose en hacer funcional la consulta de contenidos, mejorar la experiencia de navegación y ampliar las funcionalidades de gestión de usuarios.
 
@@ -54,7 +54,7 @@ Los objetivos principales han sido:
 - Implementar la eliminación definitiva de cuentas.
 - Mejorar la gestión de sesiones mediante la detección de tokens inválidos o expirados.
 
-**Estado del proyecto:** en desarrollo. La tercera entrega amplía la funcionalidad de consulta de contenidos y gestión de cuentas, manteniendo la arquitectura de autenticación y las áreas pública y privada.
+**Estado del proyecto:** en desarrollo. La entrega amplía la funcionalidad de consulta de contenidos y gestión de cuentas, manteniendo la arquitectura de autenticación y las áreas pública y privada.
 
 ---
 
@@ -478,7 +478,7 @@ La seguridad del backend se apoya en Spring Security, JWT y BCrypt. Las contrase
 
 ## 8. Prototipado
 
-Durante esta tercera entrega se ha ampliado la interfaz inicial, incorporando la consulta funcional de contenidos, los filtros, la gestión de cuentas y mejoras en la presentación de la información.
+Durante esta entrega se ha ampliado la interfaz inicial, incorporando la consulta funcional de contenidos, los filtros, la gestión de cuentas y mejoras en la presentación de la información.
 
 Las siguientes capturas muestran el estado visual de las principales secciones. Las imágenes se almacenarán en la carpeta `screenshots/`.
 
@@ -675,6 +675,10 @@ Las siguientes capturas muestran el estado visual de las principales secciones. 
       <img src="screenshots/responsive-categorias.png" width="300">
       <br><b>Vista responsive de categorías</b>
     </td>
+    <td align="center">
+      <img src="screenshots/responsive.png" width="300">
+      <br><b>Vistas responsive del inicio publico</b>
+    </td>
   </tr>
 </table>
 
@@ -839,7 +843,7 @@ Las pruebas automatizadas de frontend y backend podrán ampliarse en futuras fas
 
 ## 10. Estado del proyecto y próximas entregas
 
-Esta tercera entrega amplía la base de AlzheCare mediante la consulta funcional de artículos, la búsqueda textual, los filtros múltiples, la gestión de usuarios y las mejoras de interfaz.
+Esta entrega amplía la base de AlzheCare mediante la consulta funcional de artículos, la búsqueda textual, los filtros múltiples, la gestión de usuarios y las mejoras de interfaz.
 
 ### Completado en esta entrega
 
@@ -905,6 +909,6 @@ El proyecto AlzheCare se desarrolla de forma personal como parte de un proyecto 
 
 ---
 
-**AlzheCare – Tercera entrega: Búsqueda, Filtrado y Mejora de la Interfaz**
+**AlzheCare – Entrega final**
 
 *Construyendo una aplicación accesible para acompañar, informar y ayudar a personas con Alzheimer, sus familiares y cuidadores.*
