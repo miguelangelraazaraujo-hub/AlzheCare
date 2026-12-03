@@ -1,11 +1,11 @@
 # AlzheCare Android
 
-Aplicación Android nativa en Kotlin que consume la API REST existente de AlzheCare.
+Aplicación Android nativa en Kotlin que consume la API REST existente de AlzheCare. Se trata de una version reducida de la app web para la entrega final del proyecto.
 
 ## Tecnologías
 
 - Kotlin y AndroidX
-- Gradle 9.1.0 y Android Gradle Plugin 9.0.1, compatibles con Gradle JVM 25
+- Gradle 9.6.0 y Android Gradle Plugin 9.0.1, compatibles con Gradle JVM 25
 - MVVM con `AlzheCareViewModel` como intermediario entre las pantallas y la capa de datos
 - XML Views para acceso, biblioteca y perfil
 - Jetpack Compose en `MainActivity`
@@ -21,6 +21,13 @@ Aplicación Android nativa en Kotlin que consume la API REST existente de AlzheC
 5. Ejecuta la aplicación.
 
 La URL de desarrollo está definida en `app/build.gradle.kts` como `http://10.0.2.2:8080/`, que permite al emulador Android acceder al `localhost` del ordenador. Para un dispositivo físico, cambia `API_BASE_URL` por la IP local del ordenador, manteniendo el backend accesible desde la red.
+
+
+## Ajustes de esta versión
+
+- Corregido el filtrado por categorías: `ArticlesActivity` conserva una referencia directa al campo de búsqueda y evita resolverlo desde el `CheckBox`.
+- Las peticiones de artículos anteriores se cancelan al cambiar la búsqueda o las categorías para impedir que resultados antiguos reemplacen a los actuales.
+- Se ha reforzado el peso tipográfico de los textos, campos y botones de los layouts XML mediante Montserrat en negrita.
 
 ## Funcionalidades incluidas
 
@@ -63,6 +70,4 @@ android/
 └── README.md
 ```
 
-El script `gradlew` incluido descarga Gradle 9.1.0 la primera vez que se ejecuta (requiere conexión a Internet). Esta versión permite ejecutar Gradle con Java 25. Android Gradle Plugin 9.0.1 incorpora soporte Kotlin, por lo que ya no se aplica `org.jetbrains.kotlin.android`; se mantiene el complemento del compilador de Compose. En Windows se puede utilizar `gradlew.bat`. No se ha incluido un `gradle-wrapper.jar` binario; los scripts realizan el arranque de Gradle directamente.
-
-La compilación final debe verificarse desde Android Studio con el SDK Android instalado. Este entorno de preparación no dispone de Android SDK ni de Gradle, por lo que se han comprobado los XML y la estructura, pero no se ha podido generar ni ejecutar un APK aquí.
+El script `gradlew` incluido descarga Gradle 9.6.0 la primera vez que se ejecuta (requiere conexión a Internet). Esta versión permite ejecutar Gradle con Java 25. Android Gradle Plugin 9.0.1 incorpora soporte Kotlin, por lo que ya no se aplica `org.jetbrains.kotlin.android`; se mantiene el complemento del compilador de Compose. En Windows se puede utilizar `gradlew.bat`. No se ha incluido un `gradle-wrapper.jar` binario; los scripts realizan el arranque de Gradle directamente.

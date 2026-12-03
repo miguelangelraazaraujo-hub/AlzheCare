@@ -18,8 +18,10 @@ class ArticlesActivity : AppCompatActivity() {
     private lateinit var status: TextView
     private lateinit var list: LinearLayout
     private lateinit var categoryContainer: LinearLayout
+    private lateinit var searchInput: EditText
     private val selectedCategories = mutableSetOf<Int>()
     private var searchJob: Job? = null
+    private var articlesJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +30,8 @@ class ArticlesActivity : AppCompatActivity() {
         status = findViewById(R.id.txtStatus)
         list = findViewById(R.id.articleContainer)
         categoryContainer = findViewById(R.id.categoryContainer)
-        findViewById<EditText>(R.id.etSearch).doAfterTextChanged { text ->
+        searchInput = findViewById(R.id.etSearch)
+        searchInput.doAfterTextChanged { text ->
             searchJob?.cancel()
             searchJob = lifecycleScope.launch {
                 kotlinx.coroutines.delay(350); loadArticles(
@@ -53,7 +56,8 @@ class ArticlesActivity : AppCompatActivity() {
                         if (checked) selectedCategories.add(category.idCategoria) else selectedCategories.remove(
                             category.idCategoria
                         )
-                        loadArticles(findViewById<EditText>(R.id.etSearch).text.toString())
+                        searchJob?.cancel()
+                        loadArticles(searchInput.text.toString())
                     }
                 }
                 categoryContainer.addView(check)
@@ -63,13 +67,19 @@ class ArticlesActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadArticles(query: String = "") = lifecycleScope.launch {
-        status.text = "Cargando contenidos…"
-        try {
-            val articles = viewModel.articles(query, selectedCategories.toList())
-            renderArticles(articles)
-        } catch (e: Exception) {
-            status.text = e.message ?: "No se han podido cargar los artículos."
+    private fun loadArticles(query: String = "") {
+        articlesJob?.cancel()
+        val categoryIds = selectedCategories.toList()
+        articlesJob = lifecycleScope.launch {
+            status.text = "Cargando contenidos…"
+            try {
+                val articles = viewModel.articles(query, categoryIds)
+                renderArticles(articles)
+            } catch (e: Exception) {
+                if (e !is kotlinx.coroutines.CancellationException) {
+                    status.text = e.message ?: "No se han podido cargar los artículos."
+                }
+            }
         }
     }
 
