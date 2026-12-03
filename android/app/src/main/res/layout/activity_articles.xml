@@ -11,15 +11,14 @@
         android:text="Biblioteca"
         android:textColor="@color/primary"
         android:textSize="28sp"
-        android:textStyle="bold"
-        android:textFontWeight=androidx.compose.ui.text.font.FontWeight.Bold/>
-
+        android:textStyle="bold"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
         android:text="Información y recursos"
         android:textColor="@color/text_primary"
+        android:textStyle="bold"
         android:textSize="17sp" />
 
     <EditText
