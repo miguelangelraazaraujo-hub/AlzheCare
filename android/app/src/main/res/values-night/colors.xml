@@ -1,0 +1,11 @@
+<resources>
+    <color name="primary">#9AA5FF</color>
+    <color name="secondary">#B6A5FF</color>
+    <color name="support">#55C7B9</color>
+    <color name="background">#111827</color>
+    <color name="text_primary">#F3F5FC</color>
+    <color name="success">#65C99A</color>
+    <color name="warning">#F3C46A</color>
+    <color name="error">#FF8585</color>
+    <color name="white">#202A3A</color>
+</resources>

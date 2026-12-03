@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+URL="$(sed -n 's/^distributionUrl=//p' "$ROOT/gradle/wrapper/gradle-wrapper.properties" | sed 's/\\:/:/g')"
+ARCHIVE="${URL##*/}"
+VERSION="${ARCHIVE%-bin.zip}"
+GRADLE_HOME_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}/wrapper/dists/$VERSION/alzhecare"
+GRADLE_BIN="$GRADLE_HOME_DIR/$VERSION/bin/gradle"
+if [ ! -x "$GRADLE_BIN" ]; then
+  mkdir -p "$GRADLE_HOME_DIR"
+  TMP="$GRADLE_HOME_DIR/$ARCHIVE"
+  if [ ! -f "$TMP" ]; then
+    if command -v curl >/dev/null 2>&1; then curl -fL "$URL" -o "$TMP"
+    else wget -O "$TMP" "$URL"; fi
+  fi
+  unzip -oq "$TMP" -d "$GRADLE_HOME_DIR"
+fi
+exec "$GRADLE_BIN" -p "$ROOT" "$@"

@@ -1,0 +1,3 @@
+<resources>
+    <string-array name="user_roles"><item>Paciente</item><item>Cuidador</item></string-array>
+</resources>
