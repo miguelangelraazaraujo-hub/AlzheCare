@@ -1,6 +1,6 @@
 # AlzheCare Android
 
-Aplicación Android nativa en Kotlin que consume la API REST existente de AlzheCare. Se trata de una version reducida de la app web para la entrega final del proyecto.
+Aplicación Android nativa en Kotlin que consume la API REST existente de AlzheCare. Se trata de una version reducida de la app web para la entrega final del proyecto. Capturas del funcionamiento en [Capturas android](../screenshots/android/)
 
 ## Tecnologías
 

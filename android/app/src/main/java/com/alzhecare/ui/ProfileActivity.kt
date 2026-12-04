@@ -46,10 +46,13 @@ class ProfileActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnPassword).setOnClickListener {
             val current = findViewById<EditText>(R.id.etCurrentPassword).text.toString()
             val next = findViewById<EditText>(R.id.etNewPassword).text.toString()
+
             if (current.isBlank() || next.length < 8) {
                 status.text =
-                    "Introduce la contraseña actual y una nueva de al menos 8 caracteres."; return@setOnClickListener
+                    "Introduce la contraseña actual y una nueva de al menos 8 caracteres."
+                return@setOnClickListener
             }
+
             lifecycleScope.launch {
                 try {
                     viewModel.changePassword(current, next)
@@ -64,15 +67,21 @@ class ProfileActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btnDelete).setOnClickListener {
             val password = EditText(this).apply {
-                hint = "Contraseña actual"; inputType =
-                android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                hint = "Contraseña actual"
+                inputType =
+                    android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             }
             android.app.AlertDialog.Builder(this)
                 .setTitle("Eliminar cuenta")
                 .setMessage("Esta operación es definitiva. Introduce tu contraseña para continuar.")
                 .setView(password)
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Eliminar") { _, _ -> deleteAccount(password.text.toString()) }
+                .setNegativeButton(
+                    "Cancelar",
+                    null
+                )
+                .setPositiveButton(
+                    "Eliminar"
+                ) { _, _ -> deleteAccount(password.text.toString()) }
                 .show()
         }
 
@@ -82,7 +91,9 @@ class ProfileActivity : AppCompatActivity() {
     private fun loadProfile() = lifecycleScope.launch {
         try {
             val user = viewModel.profile()
-            name.setText(user.nombre); surname.setText(user.apellidos); email.setText(user.correoElectronico)
+            name.setText(user.nombre)
+            surname.setText(user.apellidos)
+            email.setText(user.correoElectronico)
         } catch (e: Exception) {
             status.text = e.message
             if (!viewModel.hasSession()) logout()
@@ -101,11 +112,16 @@ class ProfileActivity : AppCompatActivity() {
             }
             if (!verification.verified) {
                 status.text = verification.message
-                    ?: "No se ha podido verificar la contraseña."; return@launch
+                    ?: "No se ha podido verificar la contraseña."
+                return@launch
             }
             viewModel.deleteAccount()
             viewModel.clearSession()
-            Toast.makeText(this@ProfileActivity, "Cuenta eliminada.", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this@ProfileActivity,
+                "Cuenta eliminada.",
+                Toast.LENGTH_LONG
+            ).show()
             openHome()
         } catch (e: Exception) {
             status.text = e.message
@@ -113,7 +129,8 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     private fun logout() {
-        viewModel.clearSession(); openHome()
+        viewModel.clearSession()
+        openHome()
     }
 
     private fun openHome() {

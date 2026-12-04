@@ -53,9 +53,30 @@ class MainActivity : ComponentActivity() {
                     HomeScreen(
                         darkMode = darkMode,
                         signedIn = SessionStore(this).token() != null,
-                        onArticles = { startActivity(Intent(this, ArticlesActivity::class.java)) },
-                        onProfile = { startActivity(Intent(this, ProfileActivity::class.java)) },
-                        onLogin = { startActivity(Intent(this, LoginActivity::class.java)) }
+                        onArticles = {
+                            startActivity(
+                                Intent(
+                                    this,
+                                    ArticlesActivity::class.java
+                                )
+                            )
+                        },
+                        onProfile = {
+                            startActivity(
+                                Intent(
+                                    this,
+                                    ProfileActivity::class.java
+                                )
+                            )
+                        },
+                        onLogin = {
+                            startActivity(
+                                Intent(
+                                    this,
+                                    LoginActivity::class.java
+                                )
+                            )
+                        }
                     )
                 }
             }
@@ -74,6 +95,7 @@ private fun HomeScreen(
     val background = if (darkMode) Color(0xFF111827) else Canvas
     val ink = if (darkMode) Color(0xFFF3F5FC) else Ink
     val card = if (darkMode) Color(0xFF202A3A) else Color.White
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = background
@@ -117,7 +139,7 @@ private fun HomeScreen(
                     )
                     Text(
                         "Consulta contenidos sobre el Alzheimer, el cuidado y el bienestar de las personas y sus familias.",
-                        color = Color.DarkGray.copy(alpha = .75f),
+                        color = ink.copy(alpha = .75f),
                         lineHeight = 23.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -151,7 +173,7 @@ private fun HomeScreen(
                     )
                     Text(
                         "Gestiona tus datos personales y la seguridad de tu cuenta.",
-                        color = Color.DarkGray.copy(alpha = .75f),
+                        color = ink.copy(alpha = .75f),
                         lineHeight = 23.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -173,7 +195,7 @@ private fun HomeScreen(
             Spacer(Modifier.weight(1f))
             Text(
                 "AlzheCare · Información y apoyo",
-                color = Color.DarkGray.copy(alpha = .55f),
+                color = ink.copy(alpha = .55f),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
                 modifier = Modifier.align(Alignment.CenterHorizontally)

@@ -18,6 +18,11 @@ class SessionStore(context: Context) {
     )
 
     fun token(): String? = preferences.getString("token", null)
-    fun saveToken(token: String) { preferences.edit().putString("token", token).apply() }
-    fun clear() { preferences.edit().clear().apply() }
+    fun saveToken(token: String) {
+        preferences.edit().putString("token", token).apply()
+    }
+
+    fun clear() {
+        preferences.edit().clear().apply()
+    }
 }
