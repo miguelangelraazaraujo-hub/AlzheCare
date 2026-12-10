@@ -26,6 +26,7 @@ const PasswdChange = lazy(() => import("./pages/passwd-change/PasswdChange"));
 const More = lazy(() => import("./pages/more/More"));
 const AccountManagement = lazy(() => import("./pages/account-management/AccountManagement"));
 const DeleteAccount = lazy(() => import("./pages/delete-account/DeleteAccount"));
+const HelpPage = lazy(() => import("./pages/help/HelpPage"));
 
 function WelcomeRoute() {
     const navigate = useNavigate();
@@ -76,7 +77,7 @@ export default function App() {
                         />
                         <Route
                             path="/publico/ayuda"
-                            element={<PlaceholderPage title="Ayuda" />}
+                            element={<HelpPage publicPage />}
                         />
                     </Route>
 
@@ -148,7 +149,7 @@ export default function App() {
 
                             <Route
                                 path="/ayuda"
-                                element={<PlaceholderPage title="Ayuda" />}
+                                element={<HelpPage />}
                             />
 
                             <Route
