@@ -17,6 +17,7 @@ public class UserRoleConverter implements AttributeConverter<UserRole, String> {
         return switch (role) {
             case PATIENT -> "paciente";
             case CAREGIVER -> "cuidador";
+            case ADMIN -> "admin";
         };
     }
 
@@ -29,6 +30,7 @@ public class UserRoleConverter implements AttributeConverter<UserRole, String> {
         return switch (value) {
             case "paciente" -> UserRole.PATIENT;
             case "cuidador" -> UserRole.CAREGIVER;
+            case "admin" -> UserRole.ADMIN;
             default -> throw new IllegalArgumentException(
                 "Rol no reconocido en la base de datos: " + value
             );

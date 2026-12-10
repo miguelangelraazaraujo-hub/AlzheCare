@@ -108,7 +108,7 @@ export default function App() {
 
                     <Route
                         element={
-                            <RequireAuth allowedRoles={["PATIENT", "CAREGIVER"]} />
+                            <RequireAuth allowedRoles={["PATIENT", "CAREGIVER", "ADMIN"]} />
                         }
                     >
                         <Route element={<PrivateLayout />}>

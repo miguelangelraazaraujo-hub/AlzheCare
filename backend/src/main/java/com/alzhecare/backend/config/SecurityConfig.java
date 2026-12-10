@@ -48,13 +48,45 @@ public class SecurityConfig {
                     "/api/auth/login"
                 ).permitAll()
                 .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/articles",
-                    "/api/articles/**",
-                    "/api/categories",
-                    "/api/categories/**"
-                ).permitAll()
-                .anyRequest().authenticated()
+                        HttpMethod.GET,
+                        "/api/articles",
+                        "/api/articles/**",
+                        "/api/categories",
+                        "/api/categories/**",
+                        "/api/article-categories",
+                        "/api/article-categories/**")
+                .permitAll()
+
+                .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/articles/**",
+                        "/api/categories/**",
+                        "/api/article-categories/**")
+                .hasRole("ADMIN")
+
+                .requestMatchers(
+                        HttpMethod.PUT,
+                        "/api/articles/**",
+                        "/api/categories/**",
+                        "/api/article-categories/**")
+                .hasRole("ADMIN")
+
+                .requestMatchers(
+                        HttpMethod.PATCH,
+                        "/api/articles/**",
+                        "/api/categories/**",
+                        "/api/article-categories/**")
+                .hasRole("ADMIN")
+
+                .requestMatchers(
+                        HttpMethod.DELETE,
+                        "/api/articles/**",
+                        "/api/categories/**",
+                        "/api/article-categories/**")
+                .hasRole("ADMIN")
+
+                .anyRequest()
+                .authenticated()
             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .formLogin(AbstractHttpConfigurer::disable)

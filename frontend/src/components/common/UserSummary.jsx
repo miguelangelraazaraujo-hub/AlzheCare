@@ -12,6 +12,8 @@ export default function UserSummary() {
     const roleLabel = user?.rol === "PATIENT" ? "Paciente"
         : user?.rol === "CAREGIVER"
             ? "Cuidador"
+            : user?.rol === "ADMIN"
+            ? "Administrador"
             : "";
 
     return (
