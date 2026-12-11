@@ -3,9 +3,11 @@ package com.alzhecare.backend.service;
 import java.time.LocalDateTime;
 import java.util.Locale;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.alzhecare.backend.dto.request.PasswordChangeRequest;
 import com.alzhecare.backend.dto.request.PasswordVerificationRequest;
@@ -162,7 +164,9 @@ public class UserService {
     public void deleteAccount(User user) {
 
         User usuarioActual = userRepository.findById(user.getIdUsuario())
-                .orElseThrow(() -> new RuntimeException("El usuario no existe."));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "El usuario no existe."));
 
         userRepository.delete(usuarioActual);
     }

@@ -127,7 +127,7 @@ public class Article {
 
     public void removeCategory(Category category) {
         articleCategories.removeIf(relation -> {
-            if (relation.getCategory().equals(category)) {
+            if (relation.getCategory().getIdCategoria().equals(category.getIdCategoria())) {
                 category.getArticleCategories().remove(relation);
                 relation.setArticle(null);
                 relation.setCategory(null);

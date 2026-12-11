@@ -7,4 +7,12 @@ import com.alzhecare.backend.model.ArticleCategory;
 
 @Repository
 public interface ArticleCategoryRepository extends JpaRepository<ArticleCategory, Integer> {
+    boolean existsByArticleIdArticuloAndCategoryIdCategoria(
+            Integer idArticulo,
+            Integer idCategoria);
+
+    boolean existsByArticleIdArticuloAndCategoryIdCategoriaAndIdArticuloCategoriaNot(
+            Integer idArticulo,
+            Integer idCategoria,
+            Integer idArticuloCategoria);
 }

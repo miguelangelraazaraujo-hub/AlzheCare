@@ -34,7 +34,7 @@ public class User {
     private String contrasenaHash;
 
     @Convert(converter = UserRoleConverter.class)
-    @Column(name = "rol", nullable = false)
+    @Column(name = "rol", nullable = false, columnDefinition = "ENUM('paciente','cuidador','admin')")
     private UserRole rol;
 
     @Column(name = "intentos_verificacion_fallidos", nullable = false)

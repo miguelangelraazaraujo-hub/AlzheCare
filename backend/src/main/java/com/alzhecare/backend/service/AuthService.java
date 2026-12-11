@@ -14,6 +14,7 @@ import com.alzhecare.backend.dto.response.UserResponse;
 import com.alzhecare.backend.exception.DuplicateEmailException;
 import com.alzhecare.backend.exception.InvalidCredentialsException;
 import com.alzhecare.backend.model.User;
+import com.alzhecare.backend.model.UserRole;
 import com.alzhecare.backend.repository.UserRepository;
 
 @Service
@@ -56,6 +57,13 @@ public class AuthService {
         user.setContrasenaHash(
             passwordEncoder.encode(request.contrasena())
         );
+        
+        if (request.rol() != UserRole.PATIENT
+                && request.rol() != UserRole.CAREGIVER) {
+            throw new IllegalArgumentException(
+                    "El rol seleccionado no está permitido para el registro.");
+        }
+
         user.setRol(request.rol());
 
         User savedUser = userRepository.save(user);

@@ -193,7 +193,7 @@ LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
 INSERT INTO `usuario` VALUES
 (1,'Maria','García López','maria@example.com','$2a$12$O0Zb3byBl/RgfhKZpZrdiO9pcKRW1EwM4K2mzjZsY9.Aq8Ubm7MS6','cuidador',0,NULL),
-(2,'Miguel','Raaz Araujo','miguelangelraazaraujo@alumno.ieselrincon.es','$2a$10$uQCR4C7TVIJH.klj4owXnuDDAY9NgPtmqGhmLzL/mpxkg4imVF.Q6','cuidador',3,'2026-11-29 17:04:51');
+(2,'Miguel','Raaz Araujo','miguelangelraazaraujo@alumno.ieselrincon.es','$2a$10$uQCR4C7TVIJH.klj4owXnuDDAY9NgPtmqGhmLzL/mpxkg4imVF.Q6','admin',3,'2026-11-29 17:04:51');
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -208,4 +208,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-10  0:15:07
+-- Dump completed on 2026-12-10 22:03:50

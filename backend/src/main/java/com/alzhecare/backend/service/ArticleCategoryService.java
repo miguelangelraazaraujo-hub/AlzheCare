@@ -53,6 +53,13 @@ public class ArticleCategoryService {
         Article article = findArticle(request.idArticulo());
         Category category = findCategory(request.idCategoria());
 
+        if (articleCategoryRepository.existsByArticleIdArticuloAndCategoryIdCategoria(
+                request.idArticulo(), request.idCategoria())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Esta relación entre artículo y categoría ya existe.");
+        }
+
         ArticleCategory relation = new ArticleCategory(article, category);
 
         ArticleCategory savedRelation = articleCategoryRepository.save(relation);
@@ -68,6 +75,16 @@ public class ArticleCategoryService {
 
         Article article = findArticle(request.idArticulo());
         Category category = findCategory(request.idCategoria());
+
+        if (articleCategoryRepository
+                .existsByArticleIdArticuloAndCategoryIdCategoriaAndIdArticuloCategoriaNot(
+                        request.idArticulo(),
+                        request.idCategoria(),
+                        id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Esta relación entre artículo y categoría ya existe.");
+        }
 
         relation.setArticle(article);
         relation.setCategory(category);
